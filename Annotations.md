@@ -4,8 +4,8 @@
 When Piriti generates the reader / writer implementation for a type T, all fields of T and its superclasses which satisfy the following requirements are processed:
 
 - The field is accessible. If the reader / writer interface is defined as nested static class or in the same package, the field must have at least default access. If the field isn't accessible, there has to be an appropriate getter / setter.
-- The fields type must be [Supported Types](SupportedTypes) by Piriti
-- The field must not be transient or marked with the [@Transient](#Transient) annotation
+- The fields type must be [supported](SupportedTypes) by Piriti
+- The field must not be transient or marked with the [@Transient](#transient) annotation
   
 Suppose you have the following types (all in the same package): 
 
@@ -59,7 +59,7 @@ Then the following fields are mapped by this reader:
 
 These fields are *not* processed:
 
-- kind: It's in a class out of reach (excluded by [@MapUpTo](#MapUpTo))
+- kind: It's in a class out of reach (excluded by [@MapUpTo](#mapupto))
 - state: Field is private and no accessible getter was defined
 - size: Field is transient
 - race: Field was marked with @Transient
@@ -85,20 +85,20 @@ By default the fields name is taken as the key / path to the JSON / XML data. Th
 
 The dafault behaviour can be customized using a handful of annotations:
 
-- [@Path](#Path)
-- [@Convert](#Convert)
-- [@Format](#Format)
-- [@Whitespace](#Whitespace)
-- [@Getter / @Setter](#Getter_/_Setter)
-- [@CreateWith](#CreateWith)
-- [@MapUpTo](#MapUpTo)
-- [@Order](#Order)
-- [@Transient](#Transient)
-- [@Native](#Native)
+- [@Path](#path)
+- [@Convert](#convert)
+- [@Format](#format)
+- [@Whitespace](#whitespace)
+- [@Getter / @Setter](#gettersetter)
+- [@CreateWith](#createwith)
+- [@MapUpTo](#mapupto)
+- [@Order](#order)
+- [@Transient](#oransient)
+- [@Native](#native)
 
 ## Path
 
-Use the @Path annotation to specify a special [JSONPath](Json#JSONPath) / XPath. The selected data must match the fields type.
+Use the @Path annotation to specify a special [JSONPath](Json#jsonpath) / XPath. The selected data must match the fields type.
 
 ## Convert
 
@@ -159,11 +159,11 @@ public class BookkCreator extends XmlInstanceCreator<Book>
 }
 ```
 
-The only exception to this is the mapping of [polymorphic references](References#Polymorphic_References). In this case you can use an InstanceCreator and the @CreateWith annotation for arrays and collections. The element type of the array / collection must be in turn a POJO with an own reader.
+The only exception to this is the mapping of [polymorphic references](References#polymorphicreferences). In this case you can use an InstanceCreator and the @CreateWith annotation for arrays and collections. The element type of the array / collection must be in turn a POJO with an own reader.
 
 ## MapUpTo
 
-When (de)serializing a POJO all of it fields *and* the fields in its superclasses are processed. Sometimes this is not what you want. Using the @!MapUpTo annotation you can control up to which class the fields should be processed. See [Inheritance](Inheritance#MapUpTo) for further details.
+When (de)serializing a POJO all of it fields *and* the fields in its superclasses are processed. Sometimes this is not what you want. Using the @!MapUpTo annotation you can control up to which class the fields should be processed. See [Inheritance](Inheritance#mapupto) for further details.
 
 ## Order
 
