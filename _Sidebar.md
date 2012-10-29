@@ -1,31 +1,31 @@
-[Getting Started](wiki/Home)
+[Home](wiki/Home)
 
-[Fetaures](Features)
+[Fetaures](wiki/Features)
 
-* [Readers / Writers](ReaderWriter)
-* [Annotations](Annotations)
-* [Supported Types](SupportedTypes)
-* [Inheritance](Inheritance)
-* [References](References)
-* [Converters](Converters)
-* [Getters / Setters](GetterSetter)
-* [External Mappings](ExternalMappings)
-* [Events](Events)
+* [Readers / Writers](wiki/ReaderWriter)
+* [Annotations](wiki/Annotations)
+* [Supported Types](wiki/SupportedTypes)
+* [Inheritance](wiki/Inheritance)
+* [References](wiki/References)
+* [Converters](wiki/Converters)
+* [Getters / Setters](wiki/GetterSetter)
+* [External Mappings](wiki/ExternalMappings)
+* [Events](wiki/Events)
 
-[JSON](Json) 
+[JSON](wiki/Json) 
 
-[XML](Xml) 
+[XML](wiki/Xml) 
 
-[Extensions](Extensions)
+[Extensions](wiki/Extensions)
 
-* [Restlet](RestletExtension)
+* [Restlet](wiki/RestletExtension)
 
-[FAQ](FAQ)
+[FAQ](wiki/FAQ)
 
-[Comparison](Comparison)
+[Comparison](wiki/Comparison)
 
-[Build From Source](BuildFromSource)
+[Build From Source](wiki/BuildFromSource)
 
-[Release Notes](ReleaseNotes)
+[Release Notes](wiki/ReleaseNotes)
 
-[Planed Features](Planed) 
+[Planed Features](wiki/Planed) 
