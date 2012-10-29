@@ -63,7 +63,7 @@ public class ReadBookAction
     ...
 }    
 ```
-Please make sure you bind the reader and writer implementations as eager singeltons. Otherwise [References](References#References_in_Java) between POJOs might not get (de)serialized.  
+Please make sure you bind the reader and writer implementations as eager singeltons. Otherwise [[References]] between POJOs might not get (de)serialized.  
 
 # Generated Code
 In any case a reader / writer implementations are generated for you. By default all fields in the specified POJO and its superclasses are (de)serialized to/from JSON/XML. 
