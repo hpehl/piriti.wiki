@@ -1,15 +1,13 @@
 # How to get started
 
-# Modules
-
+## Modules
 Actually Piriti consists of these artifacts:
 
 * piriti-user: Contains the annotations, classes and interfaces to map JSON and XML to POJOs.
 * piriti-dev: Contains the deferred binding stuff for code generation.
 * piriti-restlet: An extension for the Restlet GWT edition. Contains representations which use the readers from Piriti.
 
-# Prerequisites
-
+## Prerequisites
 To use Piriti make sure you have the following dependencies on your classpath:
 
 * [GWT 2.4](http://code.google.com/webtoolkit/)
@@ -19,6 +17,7 @@ To use Piriti make sure you have the following dependencies on your classpath:
 * [Velocity 1.7](http://velocity.apache.org/engine/releases/velocity-1.7/)
   
 For maven users add the following dependencies to your pom (Piriti is in [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cpiriti)):
+
 ```xml
 <dependency>
     <groupId>name.pehl</groupId>
@@ -41,9 +40,9 @@ For maven users add the following dependencies to your pom (Piriti is in [Maven 
 </dependency>
 ```
 
-# Usage
-
+## Usage
 To actually use Piriti make sure that you inherit one or all of the following modules:
+
 ```xml
 <inherits name="name.pehl.piriti.json.JSON" />
 <inherits name="name.pehl.piriti.xml.XML" />
