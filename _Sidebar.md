@@ -1,4 +1,4 @@
-[Getting Started](Home)
+[Getting Started](wiki/Home)
 
 [Fetaures](Features)
 
