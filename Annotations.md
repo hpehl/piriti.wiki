@@ -5,7 +5,7 @@ When Piriti generates the reader / writer implementation for a type T, all field
 
 - The field is accessible. If the reader / writer interface is defined as nested static class or in the same package, the field must have at least default access. If the field isn't accessible, there has to be an appropriate getter / setter.
 - The fields type must be [supported](SupportedTypes) by Piriti
-- The field must not be transient or marked with the [@Transient](#transient) annotation
+- The field must not be transient or marked with the [@Transient][transient] annotation
   
 Suppose you have the following types (all in the same package): 
 
@@ -59,7 +59,7 @@ Then the following fields are mapped by this reader:
 
 These fields are *not* processed:
 
-- kind: It's in a class out of reach (excluded by [@MapUpTo](#mapupto))
+- kind: It's in a class out of reach (excluded by [@MapUpTo][#mapupto])
 - state: Field is private and no accessible getter was defined
 - size: Field is transient
 - race: Field was marked with @Transient
@@ -68,33 +68,31 @@ These fields are *not* processed:
 ## Path
 By default the fields name is taken as the key / path to the JSON / XML data. That is in the above example there has to be a relevant key / element for the color field:
 
-```
-{ 
-    ...
-    "color": "dark grey",
-    ...
-} 
-<cat>
-    ...
-    <color>dark grey</color>
-    ...
-</cat> 
-```
+    { 
+        ...
+        "color": "dark grey",
+        ...
+    } 
+    <cat>
+        ...
+        <color>dark grey</color>
+        ...
+    </cat> 
 
 # Annotations
 
 The dafault behaviour can be customized using a handful of annotations:
 
-- [@Path](#path)
-- [@Convert](#convert)
-- [@Format](#format)
-- [@Whitespace](#whitespace)
-- [@Getter / @Setter](#gettersetter)
-- [@CreateWith](#createwith)
-- [@MapUpTo](#mapupto)
-- [@Order](#order)
-- [@Transient](#oransient)
-- [@Native](#native)
+- [@Path][#path]
+- [@Convert][#convert]
+- [@Format][#format]
+- [@Whitespace][#whitespace]
+- [@Getter / @Setter][#gettersetter]
+- [@CreateWith][#createwith]
+- [@MapUpTo][#mapupto]
+- [@Order][#order]
+- [@Transient][#oransient]
+- [@Native][#native]
 
 ## Path
 
