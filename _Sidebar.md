@@ -1,31 +1,24 @@
 [[Home]]
-
 [[Fetaures]]
 
-* [Readers / Writers](ReaderWriter)
+* [Readers / Writers](wiki/ReaderWriter)
 * [[Annotations]]
-* [Supported Types](SupportedTypes)
+* [Supported Types](wiki/SupportedTypes)
 * [[Inheritance]]
 * [[References]]
 * [[Converters]]
-* [Getters / Setters](GetterSetter)
-* [External Mappings](ExternalMappings)
+* [Getters / Setters](wiki/GetterSetter)
+* [External Mappings](wiki/ExternalMappings)
 * [[Events]]
 
 [[JSON]]
-
 [[XML]]
-
 [[Extensions]]
 
-* [Restlet](RestletExtension)
+* [Restlet](wiki/RestletExtension)
 
 [[FAQ]]
-
 [[Comparison]]
-
-[Build From Source](BuildFromSource)
-
-[Release Notes](Releasenotes)
-
-[Planed Features](Planed) 
+[Build From Source](wiki/BuildFromSource)
+[Release Notes](wiki/Releasenotes)
+[Planed Features](wiki/Planed)
