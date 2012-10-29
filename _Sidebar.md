@@ -1,4 +1,4 @@
-[Getting Started](GettingStarted)
+[Getting Started](Home)
 
 [Fetaures](Features)
 
