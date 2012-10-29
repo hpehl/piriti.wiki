@@ -1,6 +1,6 @@
 [[Home]]
 
-[[Fetaures]]
+[[Features]]
 
 * [Readers / Writers](wiki/ReaderWriter)
 * [[Annotations]]
