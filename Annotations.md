@@ -59,7 +59,7 @@ Then the following fields are mapped by this reader:
 
 These fields are *not* processed:
 
-- kind: It's in a class out of reach (excluded by [@MapUpTo][#mapupto])
+- kind: It's in a class out of reach (excluded by [@MapUpTo][mapupto])
 - state: Field is private and no accessible getter was defined
 - size: Field is transient
 - race: Field was marked with @Transient
@@ -83,18 +83,18 @@ By default the fields name is taken as the key / path to the JSON / XML data. Th
 
 The dafault behaviour can be customized using a handful of annotations:
 
-- [@Path][#path]
-- [@Convert][#convert]
-- [@Format][#format]
-- [@Whitespace][#whitespace]
-- [@Getter / @Setter][#gettersetter]
-- [@CreateWith][#createwith]
-- [@MapUpTo][#mapupto]
-- [@Order][#order]
-- [@Transient][#oransient]
-- [@Native][#native]
+- [@Path][PathAnno]
+- [@Convert][convert]
+- [@Format][format]
+- [@Whitespace][whitespace]
+- [@Getter / @Setter][gettersetter]
+- [@CreateWith][createwith]
+- [@MapUpTo][mapupto]
+- [@Order][order]
+- [@Transient][transient]
+- [@Native][native]
 
-## Path
+## Path [PathAnno]
 
 Use the @Path annotation to specify a special [JSONPath](Json#jsonpath) / XPath. The selected data must match the fields type.
 
