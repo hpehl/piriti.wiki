@@ -9,6 +9,7 @@ XML (de)serialization works by selecting a "path" expression. If no XPath expres
 ## XML → POJO
 
 Let's assume you want to map the following XML
+
     <book isbn="978-0345417954">
         <pages>432</pages>
         <title>The Hotel New Hampshire</title>
