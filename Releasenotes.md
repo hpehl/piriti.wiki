@@ -1,5 +1,11 @@
 # Release notes
 
+### Piriti 0.9
+- Added single generics support. 
+- Adding JSON and XML serializer for maps
+
+Thanks [meriouma](https://github.com/meriouma) for the contribution!
+
 ### Piriti 0.8
 
 - Issue 54: Collection of enums caused compilation errors in generated code.
