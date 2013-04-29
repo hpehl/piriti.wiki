@@ -1,5 +1,8 @@
 # Release notes
 
+### Piriti 0.10
+- Back to JDK 1.6 (for compatibility with dependent projects like GWTP)
+
 ### Piriti 0.9
 - Added single generics support. 
 - Adding JSON and XML serializer for maps
