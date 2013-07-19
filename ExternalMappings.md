@@ -3,6 +3,8 @@
 # External Mappings
 
 The previous samples all used the mapping annotations directly in the POJO. If you don't want to 'pollute' your POJOs with Piriti annotations or you don't have direct access to the POJOs source code, you can also define the mapping annotations on the reader / writer interface:
+
+
     public class Order
     {
         private Date date;
@@ -51,7 +53,8 @@ The previous samples all used the mapping annotations directly in the POJO. If y
             @Mapping("price")})
         public interface ProductJsonReader extends JsonReader<Product> {}
         public static final ProductJsonReader PRODUCT = GWT.create(ProductJsonReader.class);
-    }    
+    }
+
 When using external mappings there are a few things to notice:
 - The @Mapping annotation must contain the properties name
 - All mappings are collected in the @Mappings annotation
@@ -60,6 +63,7 @@ When using external mappings there are a few things to notice:
 ## Order of annotations
 
 Sometimes you want to have both JSON and XML readers / writers. The mapping configuration is almost identical except for some path expressions of some fields. In this case you can use external mappings to *overwrite* the [default path names](Annotations#Path):
+
     {
       "isbn": "978-0345417954",
       "pages": 432,
