@@ -33,6 +33,7 @@ Let's assume you want to map the following XML
     </book>
 
 Therefore you have the following POJOs in your GWT client
+
     public class Book
     {
         String isbn;
@@ -49,6 +50,7 @@ Therefore you have the following POJOs in your GWT client
     }
 
 To map the XML to your classes, all you have to do to define an interface of type !XmlReader`<T>` and configure XPath expressions. When using relative XPath expressions, please note that they're relative to the element currently mappped. Thus in the following example "@isbn" and "reviews/review" are relative to the `<book`> element:
+
     public class Book
     {
         interface BookReader extends XmlReader<Book> {}
@@ -71,12 +73,14 @@ To map the XML to your classes, all you have to do to define an interface of typ
     }
 
 Now you can map the XML by calling
+
     Document document = new XmlParser().parse(xmlAsString);
     Book book = Book.XML.read(document);
 
 ## POJO → XML
 
 POJOs can be serialized to XML by using the same annotations which are used for parsing. To generate XML from existings POJO instances you have to define a `XmlWriter<T>` interface.
+
     public class Book
     {
         public interface BookReader extends XmlReader<Book> {}
@@ -105,6 +109,7 @@ POJOs can be serialized to XML by using the same annotations which are used for 
     }
 
 A typical scenario would be to parse the XML received from the server, make some modifications and send back the modified XML:
+
     String xml = ...; // received from the server
     Book book = Book.READER.read(xml);
     book.title += " 2nd edition";
@@ -112,6 +117,7 @@ A typical scenario would be to parse the XML received from the server, make some
     // do some REST request
 
 When POJOs are serialized null values will be result in empty elements. In case they're mapped to attributes, the attributes will be skipped:
+
     Book book = new Book();
     book.isbn = null;
     book.pages = 0;
@@ -120,7 +126,9 @@ When POJOs are serialized null values will be result in empty elements. In case 
     book.reviews = new ArrayList<String>();
     
     String xml = Book.WRITER.toXml(book); 
+
 will result in 
+
     <book>
         <pages>0</pages>
         <title/>
@@ -132,6 +140,7 @@ will result in
 # Arrays and collections
 
 When mapping arrays and collections the XPath expression should return a list of elements:
+
     <book>
         ...
         <reviews>
@@ -155,6 +164,7 @@ When mapping arrays and collections the XPath expression should return a list of
         @Path("reviews/review") List<String> reviews;
         ...
     }
+
 In the example above the XPath expression "reviews/review" selects the three reviews which are inserted in a new list and assigned to Book.reviews.
 
 # References in XML
@@ -162,6 +172,7 @@ In the example above the XPath expression "reviews/review" selects the three rev
 ## Introduction
 
 Often you have references in XML. Piriti can resolve those references if expressed by ID and IDREF. Let's take the following XML document as an example (references in JSON are not supported):
+
     <company>
         <employees>
             <employee id="boss">
@@ -212,6 +223,7 @@ Often you have references in XML. Piriti can resolve those references if express
             </department>
         </departments>
     </company>
+
 The XML document uses references for
 - team members
 - employees of a department and
@@ -222,6 +234,7 @@ Piriti supports the mapping of those references. So you end up with references t
 ## Mapping
 
 Let's take a look at the mapping: 
+
     public class Employee
     {
         public interface EmployeeReader extends XmlReader<Employee> {}
@@ -265,6 +278,7 @@ When mapping XML documents we have to distinguish two use cases:
 ## No Default Namespace
 
 That's the easy part, so we start with this. Suppose you have the following XML document
+
     <?xml version="1.0" encoding="UTF-8"?>
     <lotteryTicket date="10.10.2010" xmlns:foo="http://code.google.com/p/piriti/foo"
         xmlns:bar="http://code.google.com/p/piriti/bar">
@@ -288,6 +302,7 @@ That's the easy part, so we start with this. Suppose you have the following XML 
     </lotteryTicket>
 
 Now you want to map this XML to the following POJOs
+
     public class LotteryTicket
     {
         Date date;
@@ -321,22 +336,22 @@ To do this you need to:
 
 When parsing the XML you have to specify the namespaces. This can be done in two ways:
 - By providing a whilespace-seperated list of namespace declarations as those would appear in an XML document:
-    {{{
-String namespaces = "xmlns:foo=\"http://code.google.com/p/piriti/foo\" "
-    + "xmlns:bar=\"http://code.google.com/p/piriti/bar\"";
-Document document = new XmlParser().parse(xmlAsString, namespaces);
-    }}}
+
+        String namespaces = "xmlns:foo=\"http://code.google.com/p/piriti/foo\" "
+            + "xmlns:bar=\"http://code.google.com/p/piriti/bar\"";
+        Document document = new XmlParser().parse(xmlAsString, namespaces);
+
 - By providing a map with the namespace prefix as key and the namespace URI as value:
-    {{{
-Map<String,String> namespaces = new HashMap<String,String>();
-namespaces.put("foo", "http://code.google.com/p/piriti/foo");
-namespaces.put("bar", "http://code.google.com/p/piriti/bar");
-Document document = new XmlParser().parse(xmlAsString, namespaces);
-    }}}
+
+        Map<String,String> namespaces = new HashMap<String,String>();
+        namespaces.put("foo", "http://code.google.com/p/piriti/foo");
+        namespaces.put("bar", "http://code.google.com/p/piriti/bar");
+        Document document = new XmlParser().parse(xmlAsString, namespaces);
 
 ### Include the namespace prefix in the annotations
 
 In the annotations of your POJOs you have to adjust the XPath expressions to include the namespace prefix:
+
     public class LotteryTicket
     {
         public interface LotteryTicketReader extends XmlReader<LotteryTicket> {}
@@ -366,6 +381,7 @@ In the annotations of your POJOs you have to adjust the XPath expressions to inc
 ## Default Namespace
 
 Things get a little bit more complicated if your XML uses a default namespace (DNS). When you want to use the DNS in your XPath expression you also have to provide a prefix for that DNS. Let's add a default namespace to our {{{lotteryTicket.xml}}}:
+
     <?xml version="1.0" encoding="UTF-8"?>
     <lotteryTicket xmlns="http://code.google.com/p/piriti"
         xmlns:foo="http://code.google.com/p/piriti/foo"
@@ -388,30 +404,32 @@ Things get a little bit more complicated if your XML uses a default namespace (D
             <number>42</number>
         </numbers>
     </lotteryTicket>
+
 Now this document uses the default namespace {{{http://code.google.com/p/piriti}}}. 
 
 ### Specify namespaces
 
 When parsing the XML you now have to specify a prefix for the DNS. You can choose whtever you like as long as it is not already used (I will use "dns" in the following examples): 
 - Providing a whilespace-seperated list of namespace declarations as those would appear in an XML document (plus the dns prefix):
-    {{{
-String namespaces = "xmlns:dns=\"http://code.google.com/p/piriti\" "
-    + "xmlns:foo=\"http://code.google.com/p/piriti/foo\" "
-    + "xmlns:bar=\"http://code.google.com/p/piriti/bar\"";
-Document document = new XmlParser().parse(xmlAsString, namespaces);
-    }}}
+
+        String namespaces = "xmlns:dns=\"http://code.google.com/p/piriti\" "
+            + "xmlns:foo=\"http://code.google.com/p/piriti/foo\" "
+            + "xmlns:bar=\"http://code.google.com/p/piriti/bar\"";
+        Document document = new XmlParser().parse(xmlAsString, namespaces);
+
 - By providing a map with the namespace prefix as key and the namespace URI as value  (plus the dns prefix):
-    {{{
-Map<String,String> namespaces = new HashMap<String,String>();
-namespaces.put("dns", "http://code.google.com/p/piriti");
-namespaces.put("foo", "http://code.google.com/p/piriti/foo");
-namespaces.put("bar", "http://code.google.com/p/piriti/bar");
-Document document = new XmlParser().parse(xmlAsString, namespaces);
-    }}}
+
+        Map<String,String> namespaces = new HashMap<String,String>();
+        namespaces.put("dns", "http://code.google.com/p/piriti");
+        namespaces.put("foo", "http://code.google.com/p/piriti/foo");
+        namespaces.put("bar", "http://code.google.com/p/piriti/bar");
+        Document document = new XmlParser().parse(xmlAsString, namespaces);
+
 
 ### Include the namespace prefix in the annotations
 
 Finally the prefix of the DNS has to be added to the annotations in your POJOs:
+
     public class LotteryTicketDns
     {
         public interface LotteryTicketReader extends XmlReader<LotteryTicketDns> {}
@@ -422,6 +440,7 @@ Finally the prefix of the DNS has to be added to the annotations in your POJOs:
         @Path("dns:numbers/@game") String game;
         @Path("dns:numbers/dns:number") List<Integer> numbers;
     }
+
 As the mapping for {{{Player}}} does not use the DNS the code does not change compared to the first example without a default namespace.
 
 # Limitations
@@ -443,6 +462,7 @@ The attribute must be the last part of the XPath expression and cannot be used f
 - `author[- `/bookstore/book[price>35.00](1]`)`
 
 According to these rules the following code
+
     public class Person
     {
         public interface PersonWriter extends XmlWriter<Person> {}
@@ -465,7 +485,9 @@ According to these rules the following code
     p.city = "Springfield";
     
     String xml = Person.WRITER.toXml(p);
+
 will result in this XML
+
     <person age="36">
         <deeply>
             <nested>
