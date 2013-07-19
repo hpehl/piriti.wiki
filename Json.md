@@ -9,6 +9,7 @@ JSON (de)serialization works by selecting a "path" expression. In the simplest c
 ## JSON → POJO
 
 Let's assume you want to map the following JSON data
+
     {
         "isbn": "978-0345417954", 
         "pages": 432,
@@ -25,6 +26,7 @@ Let's assume you want to map the following JSON data
     }    
 
 Therefore you have the following POJOs in your GWT client
+
     public class Book
     {
         String isbn;
@@ -41,6 +43,7 @@ Therefore you have the following POJOs in your GWT client
     }
 
 To map the JSON to your classes, all you have to do is to define an interface of type !JsonReader`<T>`:
+
     public class Book
     {
         interface BookReader extends JsonReader<Book> {}
@@ -63,17 +66,22 @@ To map the JSON to your classes, all you have to do is to define an interface of
     }
 
 Now you can map the JSON by calling
+
     String jsonString = ...; // the above JSON data
     Book book = Book.READER.read(jsonString);
 
 Please note that Piriti does **not** use javascript `eval()` but the browsers native JSON parser (or a javascript emulation if no native parser is available). Hence the JSON data must confirm to the syntax described at [JSON.org](http://json.org/). Especially the keys must be enclosed in ". So instead of 
+
     { readonly: true, name: "Foo", createdAt: "08.01.2010", count: 20 }
+
 you have to use
+
     { "readonly": true, "name": "Foo", "createdAt": "08.01.2010", "count": 20 }
 
 ## POJO → JSON
 
 POJOs can be serialized to JSON by using the same annotations which are used for parsing. To generate JSON from existings POJO instances you have to define a `JsonWriter<T>` interface.   
+
     public class Book
     {
         public interface BookReader extends JsonReader<Book> {}
@@ -102,6 +110,7 @@ POJOs can be serialized to JSON by using the same annotations which are used for
     }
 
 A typical scenario would be to parse the JSON received from the server, make some modifications and send back the modified JSON:
+
     String json = ...; // received from the server
     Book book = Book.READER.read(json);
     book.title += " 2nd edition";
@@ -109,6 +118,7 @@ A typical scenario would be to parse the JSON received from the server, make som
     // do some REST request
 
 When POJOs are serialized null values will be processed:
+
     Book book = new Book();
     book.isbn = null;
     book.pages = 0;
@@ -117,7 +127,9 @@ When POJOs are serialized null values will be processed:
     book.reviews = new ArrayList<String>();
     
     String json = Book.WRITER.toJson(book); 
+
 will result in 
+
     {
         "isbn": null,
         "pages": 0,
@@ -147,6 +159,7 @@ By default Piriti uses the fields name as key to the JSON data. But sometimes th
     }
 
 To map street and city you have to use JSONPath expressions (@ references the current JSONObject):
+
     public class Person
     {
         // Reader definition omitted
@@ -171,6 +184,7 @@ When generating the mapping code, Piriti looks at the value of the @Path annotat
 # Limitations
 
 Please note that fields with JSONPath expressions **cannot** be serialized. Those fields are skipped by the generated writers: 
+
     public class Person
     {
         public interface PersonWriter extends JsonWriter<Person> {}
@@ -187,7 +201,9 @@ Please note that fields with JSONPath expressions **cannot** be serialized. Thos
     p.city = "Equalizerhofen";
     
     String json = Person.WRITER.toJson(p);
+
 will result in 
+
     {
         "name": "Hans Dampf"
     }
