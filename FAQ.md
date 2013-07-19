@@ -13,6 +13,7 @@ If you want to have both JSON and XML readers you can share most of the settings
 # Select distinct JSON / XML data for mapping
 
 Suppose you got the following JSON data and you just want to map the "result" node to a "User" POJO.
+
     {
       "version":"1.0",
       "retcode": 0,
@@ -21,7 +22,9 @@ Suppose you got the following JSON data and you just want to map the "result" no
         "age" : 20
       }
     }
+
 This can be done using the following approach:
+
     JSONObject json = JSONParser.parseStrict(response.getText()).isObject();
     JSONObject result = JsonPath.select(json, "@.result").isObject();
     User user = UserReader.INSTANCE.read(result);
