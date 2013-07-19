@@ -5,6 +5,7 @@
 # References in Java
 
 When a reader / writer is instantiated it is registered against a global registry. Therefore references to other types that also have a reader / writer are recognized and mapped:
+
     public class Book
     {
         interface BookReader extends XmlReader<Book> {}
@@ -21,6 +22,7 @@ When a reader / writer is instantiated it is registered against a global registr
         String firstname;
         String surname;
     }
+
 When reading a book from JSON / XML which also contains author information, the author is mapped and assigned to Book.author.
 
 ## Requirements
@@ -29,6 +31,7 @@ In order to use references the following condition must be met:
   All readers / writers of types which make up the references must be initialized **before** the first reader / writer is used. 
   
 In the above example !AuthorReader has to be initialized *before* !BookReader.read() is called. Initialized means the call of GWT.create() has to happen. As long as you declare your reader / writer instances as static members, Piriti will take care of this. Once you have your reader / writer instances *outside* of your POJO, you have to take care of the initialization by yourself:
+
     public class Book
     {
         String name;
@@ -63,6 +66,7 @@ Whenever possible I strongly recommend to use [GIN](ReaderWriter#GIN_Setup) to c
 ## Polymorphic References
 
 Piriti supports the mapping of polymorphic references as shown in the following example (reader definitions omitted)
+
     {
       "mediums": [
         {
@@ -109,6 +113,7 @@ Piriti supports the mapping of polymorphic references as shown in the following 
     } 
 
 In order to map the medium list in Library, Piriti has to know how to create concrete instances of Medium subclasses. Therefore you have to specify an [InstanceCreator](Annotations#CreateWith) for the list using the @!CreateWith annotation:
+
     public class Library
     {
         @CreateWith(MediumCreator.class)
