@@ -19,6 +19,7 @@ The events, handlers and relevant interfaces are all based on the event handlers
 ## Example
 
 In this simple example every mapped person is logged by the event handler `LogHandler<Person>`:
+
     public class Person
     {
         public interface PersonJsonWriter extends JsonWriter<Person> {}
