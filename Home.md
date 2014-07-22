@@ -22,13 +22,13 @@ For maven users add the following dependencies to your pom (Piriti is in [Maven 
 <dependency>
     <groupId>name.pehl</groupId>
     <artifactId>piriti-user</artifactId>
-    <version>0.8</version>
+    <version>0.10</version>
     <scope>provided</scope>
 </dependency>
 <dependency>
     <groupId>name.pehl</groupId>
     <artifactId>piriti-dev</artifactId>
-    <version>0.8</version>
+    <version>0.10</version>
     <scope>provided</scope>
 </dependency>
 <!-- For Restlet support -->
