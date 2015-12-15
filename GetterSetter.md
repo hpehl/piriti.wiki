@@ -44,7 +44,8 @@ When mapping data from JSON / XML to POJOs Piriti tries to assign the mapped val
             members.add(user);
         }
     }
-There's no way to set the members directly. In this case you can implement a custom setter: 
+There's no way to set the members directly. In this case you can implement a custom setter:
+
     public class ProjectMembersSetter implements PropertySetter<Project, List<User>>
     {
         @Override
@@ -60,7 +61,9 @@ There's no way to set the members directly. In this case you can implement a cus
             }
         }
     }
+
 and use it in the mappping for members:
+
     public class Project
     {
         ...
