@@ -1,6 +1,6 @@
-# Planed Features of Piriti
+# Planned Features of Piriti
 
-# Planed
+# Planned
 
 In future releases the following features might be implemented:
 - ~~Add support for namespaces in XML~~ (implemented in Piriti 0.4).
